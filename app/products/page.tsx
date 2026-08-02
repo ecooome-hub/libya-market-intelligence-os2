@@ -3,7 +3,8 @@ import { supabase } from "@/app/lib/supabase";
 export default async function ProductsPage() {
   const { data: products, error } = await supabase
     .from("products")
-    .select("*")
+    .select("*")git push -u origin main
+    
     .order("id");
 
   if (error) {
