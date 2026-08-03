@@ -1,47 +1,22 @@
-export default function ProductsTable() {
-  const products = [
-    {
-      id: 1,
-      name: "Electric Shaver",
-      category: "Beauty",
-      price: "199 LYD",
-      cost: "72 LYD",
-      orders: 324,
-      status: "Winning",
-    },
-    {
-      id: 2,
-      name: "Car Air Mattress",
-      category: "Car",
-      price: "249 LYD",
-      cost: "108 LYD",
-      orders: 201,
-      status: "Scaling",
-    },
-    {
-      id: 3,
-      name: "Lint Remover",
-      category: "Home",
-      price: "129 LYD",
-      cost: "38 LYD",
-      orders: 167,
-      status: "Testing",
-    },
-    {
-      id: 4,
-      name: "Mini Blender",
-      category: "Kitchen",
-      price: "179 LYD",
-      cost: "67 LYD",
-      orders: 119,
-      status: "Winning",
-    },
-  ];
+type Product = {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  cost: number;
+  orders: number;
+  status: string;
+};
 
+type Props = {
+  products: Product[];
+};
+
+export default function ProductsTable({ products }: Props) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+    <div className="bg-[#182235] rounded-xl overflow-hidden border border-gray-700">
       <table className="w-full">
-        <thead className="bg-slate-800 text-slate-300">
+        <thead className="bg-[#202c43]">
           <tr>
             <th className="text-left p-4">Product</th>
             <th className="text-left p-4">Category</th>
@@ -49,6 +24,7 @@ export default function ProductsTable() {
             <th className="text-left p-4">Cost</th>
             <th className="text-left p-4">Orders</th>
             <th className="text-left p-4">Status</th>
+            <th className="text-left p-4">Actions</th>
           </tr>
         </thead>
 
@@ -56,17 +32,30 @@ export default function ProductsTable() {
           {products.map((product) => (
             <tr
               key={product.id}
-              className="border-t border-slate-800 hover:bg-slate-800/40"
+              className="border-t border-gray-700 hover:bg-[#1b2638]"
             >
               <td className="p-4 font-semibold">{product.name}</td>
               <td className="p-4">{product.category}</td>
-              <td className="p-4">{product.price}</td>
-              <td className="p-4">{product.cost}</td>
+              <td className="p-4">{product.price} LYD</td>
+              <td className="p-4">{product.cost} LYD</td>
               <td className="p-4">{product.orders}</td>
+
               <td className="p-4">
-                <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm">
+                <span className="bg-green-600 px-3 py-1 rounded-full text-sm">
                   {product.status}
                 </span>
+              </td>
+
+              <td className="p-4">
+                <div className="flex gap-2">
+                  <button className="bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded font-semibold">
+                    Edit
+                  </button>
+
+                  <button className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded font-semibold">
+                    Delete
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
